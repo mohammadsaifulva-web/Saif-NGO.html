@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Saif NGO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('https://picsum.photos/1200/800?random=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+.hero h1 {
+    font-size: 70px;
+    font-weight: 700;
+    color: #27ae60;
+    margin-bottom: 20px;
+}
+.hero p {
+    font-size: 22px;
+    margin-bottom: 30px;
+    color: lightgray;
+}
+.hero button {
+    padding: 15px 40px;
+    font-size: 18px;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 10px;
+}
+.hero button:hover {
+    background-color: white;
+    color: #27ae60;
+    transform: scale(1.05);
+}
+nav {
+    background: #1a1a1a;
+    text-align: center;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 20px;
+    font-size: 18px;
+}
+nav a:hover {
+    color: #27ae60;
+}
+.mission {
+    padding: 80px 50px;
+    background: #f9f9f9;
+    text-align: center;
+}
+.mission h2 {
+    font-size: 40px;
+    color: #27ae60;
+    margin-bottom: 30px;
+}
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.mission-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+.mission-card:hover {
+    transform: translateY(-10px);
+    border-top: 4px solid #27ae60;
+}
+.mission-card h3 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+.mission-card p {
+    font-size: 16px;
+    color: gray;
+}
+.stats {
+    padding: 80px 50px;
+    background: #27ae60;
+    text-align: center;
+    color: white;
+}
+.stats h2 {
+    font-size: 40px;
+    margin-bottom: 40px;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.stat-card {
+    padding: 20px;
+}
+.stat-card h3 {
+    font-size: 50px;
+    font-weight: 700;
+    color: #ffd700;
+}
+.stat-card p {
+    font-size: 16px;
+}
+.programs {
+    padding: 80px 50px;
+    background: #f9f9f9;
+    text-align: center;
+}
+.programs h2 {
+    font-size: 40px;
+    color: #27ae60;
+    margin-bottom: 40px;
+}
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.program-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    text-align: left;
+}
+.program-card:hover {
+    background: #27ae60;
+    color: white;
+    transform: scale(1.05);
+}
+.program-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #27ae60;
+}
+.program-card:hover h3 {
+    color: #ffd700;
+}
+.program-card p {
+    font-size: 14px;
+    color: gray;
+    line-height: 1.6;
+}
+.program-card:hover p {
+    color: white;
+}
+.donate {
+    padding: 80px 50px;
+    background: #1a1a1a;
+    text-align: center;
+    color: white;
+}
+.donate h2 {
+    font-size: 40px;
+    color: #27ae60;
+    margin-bottom: 20px;
+}
+.donate p {
+    font-size: 18px;
+    color: lightgray;
+    margin-bottom: 30px;
+}
+.donate-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+.donate-card {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 20px;
+    border: 2px solid #27ae60;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.donate-card:hover {
+    background: #27ae60;
+    transform: scale(1.05);
+}
+.donate-card h3 {
+    font-size: 30px;
+    color: #27ae60;
+}
+.donate-card:hover h3 {
+    color: white;
+}
+.donate-card p {
+    font-size: 14px;
+    color: lightgray;
+    margin-bottom: 0;
+}
+.donate button {
+    padding: 15px 50px;
+    font-size: 20px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.donate button:hover {
+    background: white;
+    color: #27ae60;
+    transform: scale(1.05);
+}
+.contact {
+    padding: 80px 50px;
+    background: #f9f9f9;
+    text-align: center;
+}
+.contact h2 {
+    font-size: 40px;
+    color: #27ae60;
+    margin-bottom: 40px;
+}
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.contact-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+.contact-card:hover {
+    background: #27ae60;
+    color: white;
+    transform: scale(1.05);
+}
+.contact-card h3 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+.contact-card p {
+    font-size: 14px;
+    color: gray;
+}
+.contact-card:hover p {
+    color: white;
+}
+footer {
+    background: #0d0d0d;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    font-size: 16px;
+}
+footer span {
+    color: #27ae60;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <div>
+        <h1>💚 Saif NGO</h1>
+        <p>Together We Can Change the World!</p>
+        <button onclick="document.getElementById('donate').scrollIntoView()">Donate Now</button>
+        <button onclick="document.getElementById('programs').scrollIntoView()">Our Programs</button>
+    </div>
+</div>
+
+<nav>
+    <a href="#mission">Mission</a>
+    <a href="#programs">Programs</a>
+    <a href="#donate">Donate</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="mission" id="mission">
+    <h2>Our Mission</h2>
+    <div class="mission-grid">
+        <div class="mission-card">
+            <h3>🌍</h3>
+            <p>Help people around the world live better lives</p>
+        </div>
+        <div class="mission-card">
+            <h3>❤️</h3>
+            <p>Provide food, shelter and education to those in need</p>
+        </div>
+        <div class="mission-card">
+            <h3>✊</h3>
+            <p>Fight poverty and inequality in our communities</p>
+        </div>
+    </div>
+</div>
+
+<div class="stats">
+    <h2>Our Impact</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>5000+</h3>
+            <p>People Helped</p>
+        </div>
+        <div class="stat-card">
+            <h3>20+</h3>
+            <p>Countries</p>
+        </div>
+        <div class="stat-card">
+            <h3>100+</h3>
+            <p>Volunteers</p>
+        </div>
+        <div class="stat-card">
+            <h3>10+</h3>
+            <p>Years Active</p>
+        </div>
+    </div>
+</div>
+
+<div class="programs" id="programs">
+    <h2>Our Programs</h2>
+    <div class="programs-grid">
+        <div class="program-card">
+            <h3>🍚 Food Program</h3>
+            <p>Providing daily meals to families in need across Saudi Arabia.</p>
+        </div>
+        <div class="program-card">
+            <h3>📚 Education Program</h3>
+            <p>Scholarships and school supplies for children who cannot afford education.</p>
+        </div>
+        <div class="program-card">
+            <h3>🏠 Shelter Program</h3>
+            <p>Building homes for homeless families in rural areas.</p>
+        </div>
+        <div class="program-card">
+            <h3>🏥 Health Program</h3>
+            <p>Free medical care and medicine for people who cannot afford it.</p>
+        </div>
+        <div class="program-card">
+            <h3>💧 Water Program</h3>
+            <p>Building wells and providing clean water to villages.</p>
+        </div>
+        <div class="program-card">
+            <h3>👶 Children Program</h3>
+            <p>Protecting and supporting orphaned children worldwide.</p>
+        </div>
+    </div>
+</div>
+
+<div class="donate" id="donate">
+    <h2>Make a Donation</h2>
+    <p>Your donation can change someone's life today!</p>
+    <div class="donate-grid">
+        <div class="donate-card">
+            <h3>50 SAR</h3>
+            <p>Feed a family for a week</p>
+        </div>
+        <div class="donate-card">
+            <h3>200 SAR</h3>
+            <p>School supplies for a child</p>
+        </div>
+        <div class="donate-card">
+            <h3>500 SAR</h3>
+            <p>Medical care for a family</p>
+        </div>
+    </div>
+    <button onclick="alert('Thank you for your donation! May Allah bless you!')">Donate Now 💚</button>
+</div>
+
+<div class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+        <div class="contact-card">
+            <h3>📍</h3>
+            <p>Riyadh, Saudi Arabia</p>
+        </div>
+        <div class="contact-card">
+            <h3>📱</h3>
+            <p>+966 000 000 000</p>
+        </div>
+        <div class="contact-card">
+            <h3>📧</h3>
+            <p>saifngo@gmail.com</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 <span>Saif NGO</span>. All Rights Reserved. 💚 Together We Can!</p>
+</footer>
+
+</body>
+</html>
